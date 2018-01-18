@@ -42,6 +42,8 @@ Charles, Fiddlr and any other web proxy I've used in the past 20 or so years, ha
 * **Request area**: where you can analyze what you sent to the server;
 * **Response area**: where you can analyze what the server replied to your request.
 
+#### The nitty-gritty
+
 The easiest way to give it a go on Windows is to load Fiddler, then Internet Explorer (best web reverse engineer tool of my life) and go to any web page. The log area in fiddler will start picking up a number of different hits and SSL tunnels, that's how you know you're doing it right. You can for the moment go to `File => Capture traffic` menu and disable the logging until you've enabled SSL certificate forging, which is require to debug traffic over SSL/TLS connections.
 
 Go to `Tools => Options => HTTPS` and do just that:
