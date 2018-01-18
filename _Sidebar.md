@@ -1,0 +1,5 @@
+* [Install the modified addon](#installation)
+* [New features/options](#new-options)
+* [Find the marketplace area code](#how-do-i-find-out-the-correct-area)
+* [Sniff HTTP(S) traffic](#okay-but-how-do-i-actually-do-it)
+* [Is there a virus?](#a-virus)
