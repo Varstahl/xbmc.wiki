@@ -64,4 +64,4 @@ Congratulations! You just learnt to decrypt TLS encrypted HTTP traffic!
 
 ## A virus?
 
-The original addon by Sandmann has the file `plugin.video.amazon-test/tools/userinput.exe`, which contains AutoHotKey code which triggers some antivirus. While the original purpose of it is unknown to me, it's perfectly safe to remove it and never use its functionalities (whatever those may be, I didn't investigate the subject).
+The original addon by Sandmann has the file `plugin.video.amazon-test/tools/userinput.exe`, which contains AutoHotKey code which triggers some antivirus. Its original purpose is to switch between browser modes and to input age restriction PINs, but it's perfectly safe to remove it and never use its functionalities. It should be now obsolete anyway, with Kodi's Adaptive InputStream mode.
