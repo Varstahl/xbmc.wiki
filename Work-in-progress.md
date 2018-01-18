@@ -35,7 +35,32 @@ There are a number of tools for this purpose, [tcpflow](https://github.com/simso
 
 #### The basic of web proxies
 
+Charles, Fiddlr and any other web proxy I've used in the past 20 or so years, have a very similar structure:
 
+![fiddlr](https://user-images.githubusercontent.com/284077/35107817-2edffd96-fc72-11e7-9631-59aadc5fb3d8.jpg)
+* **Log area**: where each individual logged request/response can be selected;
+* **Request area**: where you can analyze what you sent to the server;
+* **Response area**: where you can analyze what the server replied to your request.
+
+The easiest way to give it a go on Windows is to load Fiddler, then Internet Explorer (best web reverse engineer tool of my life) and go to any web page. The log area in fiddler will start picking up a number of different hits and SSL tunnels, that's how you know you're doing it right. You can for the moment go to `File => Capture traffic` menu and disable the logging until you've enabled SSL certificate forging, which is require to debug traffic over SSL/TLS connections.
+
+Go to `Tools => Options => HTTPS` and do just that:
+
+![sslforge](https://user-images.githubusercontent.com/284077/35108290-76d5c8b4-fc73-11e7-970b-7fe95b4c0aa9.jpg)
+
+At this you are able to intercept and decrypt all the SSL/TLS connections. Browsers won't be too happy though. Depending on what you're using you might be able to go through primevideo.com just fine ignoring the warnings, or you might need to put Fiddlr's ca in the trusted root. If you're unsure what I just said means you shouldn't be fiddling with it, which is exactly why I'm not going to explain it any further.
+
+Now you should be browsing primevideo.com to your heart's content and logging every second of it (provided you remembered to re-enable capturing after enabling SSL forging). Pick any `fls-<something>.amazon.<tld>` that doesn't point to `/<digit>/aiv-web-player/<whatever>` and look in the WebForms (find it in the response area).
+
+![area](https://user-images.githubusercontent.com/284077/35108895-109b3a14-fc75-11e7-950b-5d01f1240d01.jpg)
+
+You can see the `marketplace` with the name (in my case `roe_eu`), and the `marketplaceId` (in my case `A3K6Y4MI8GDYMT`).
+
+Congratulations! You just learnt to decrypt TLS encrypted HTTP traffic!
+
+**Note:** you can use fiddlr or similar plugins even with Kodi. Specifically if you're sniffing traffic from the addon, you should enable the option in the settings which disables SSL certificate verification.
+
+**VERY IMPORTANT NOTE: do NOT send under any circumstance, no matter who requests it, the captured logs from any of the software you just learnt to use. They may contain extremely valuable information which would enable a malicious user to bypass logins and go straight to your personal information and in even worse cases to your credit cards information. Feel free to play with it, but never share the captured files unless you know how to clean them up.**
 
 ## A virus?
 
