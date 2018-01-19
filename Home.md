@@ -4,7 +4,7 @@ This fork is a WIP of the [primevideo.com](https://www.primevideo.com/) support 
 
 ## Installation
 
-With the original Sandmann79's **Amazon VOD** installed in Kodi ([procedure described in this README](https://github.com/Sandmann79/xbmc/blob/master/README.md)), you can copy the [new files](https://github.com/Varstahl/xbmc/tree/master/plugin.video.amazon-test) over `%AppData%\Kodi\addons\plugin.video.amazon-test` (windows) or `~/.kodi/addons/plugin.video.amazon-test` (linux).
+With the original Sandmann79's **Amazon VOD** installed in Kodi ([procedure described in his README](https://github.com/Sandmann79/xbmc/blob/master/README.md)), you can copy the [new files](https://github.com/Varstahl/xbmc/tree/master/plugin.video.amazon-test) over `%AppData%\Kodi\addons\plugin.video.amazon-test` (windows) or `~/.kodi/addons/plugin.video.amazon-test` (linux).
 
 **As of today the codebase is still not ready. Only install it if you want to check the progress or help debug/development.**
 
@@ -12,7 +12,7 @@ After you updated Kodi's addon with my code **you MUST re-authenticate**. Since 
 
 ## New options
 
-In order to support primevideo.com, a few changes had to be made to the codebase. After selecting "Other (primevideo.com)" as a country, you will have to select the proper area, from the four available: **ROE_EU**; **ROW_EU**; **ROW_FE**; **ROW_NA**. The last two are for asian countries and north american countries (possibly south american too?). I'm not too sure of the first two though, I only know that Italy (and Spain?) are in the **ROE_EU** area, you'll have to figure yours by yourself, either by [sniffing the traffic](#how-do-i-find-out-the-correct-area) or by trial and error.
+In order to support primevideo.com, a few changes had to be made to the codebase. After selecting `Other (primevideo.com)` as a country, you will have to select the proper area, from the four available: **ROE_EU**; **ROW_EU**; **ROW_FE**; **ROW_NA**. The last two are for asian countries and north american countries (possibly south american too?). I'm not too sure of the first two though, I only know that Italy (and Spain?) are in the **ROE_EU** area, you'll have to figure yours by yourself, either by [sniffing the traffic](#how-do-i-find-out-the-correct-area) or by trial and error.
 
 ![newoption](https://user-images.githubusercontent.com/284077/35077646-a1e7edcc-fbfe-11e7-99c2-1fefea338229.jpg)
 
@@ -33,7 +33,7 @@ In short, after you successfully login to primevideo.com you will have a number 
 
 There are a number of tools for this purpose, [tcpflow](https://github.com/simsong/tcpflow/wiki/tcpflow-—-A-tcp-ip-session-reassembler), [WireShark](https://www.wireshark.org/), [Charles (Web Proxy)](https://www.charlesproxy.com/), [Fiddlr](https://www.telerik.com/fiddler) and many, many more. The procedures change based on the OS and application, but the concept stays the same. Since I'm currently typing from a Win installation, I'll describe the procedure for _Fiddlr_, my tool of choice on this platform.
 
-#### The basic of web proxies
+#### The basics of web proxies
 
 Charles, Fiddlr and any other web proxy I've used in the past 20 or so years, have a very similar structure:
 
@@ -44,13 +44,13 @@ Charles, Fiddlr and any other web proxy I've used in the past 20 or so years, ha
 
 #### The nitty-gritty
 
-The easiest way to give it a go on Windows is to load Fiddler, then Internet Explorer (best web reverse engineer tool of my life) and go to any web page. The log area in fiddler will start picking up a number of different hits and SSL tunnels, that's how you know you're doing it right. You can for the moment go to `File => Capture traffic` menu and disable the logging until you've enabled SSL certificate forging, which is require to debug traffic over SSL/TLS connections.
+The easiest way to give it a go on Windows is to load Fiddlr, then Internet Explorer (best web reverse engineer tool of my life) and go to any web page. The log area in Fiddlr will start picking up a number of different hits and SSL tunnels, that's how you know you're doing it right. You can for the moment go to `File => Capture traffic` menu and disable the logging until you've enabled SSL certificate forging, which is require to debug traffic over SSL/TLS connections.
 
 Go to `Tools => Options => HTTPS` and do just that:
 
 ![sslforge](https://user-images.githubusercontent.com/284077/35108290-76d5c8b4-fc73-11e7-970b-7fe95b4c0aa9.jpg)
 
-At this you are able to intercept and decrypt all the SSL/TLS connections. Browsers won't be too happy though. Depending on what you're using you might be able to go through primevideo.com just fine ignoring the warnings, or you might need to put Fiddlr's ca in the trusted root. If you're unsure what I just said means you shouldn't be fiddling with it, which is exactly why I'm not going to explain it any further.
+At this you are able to intercept and decrypt all the SSL/TLS connections. Browsers won't be too happy though. Depending on which one you're using you might be able to go through primevideo.com just fine ignoring the warnings, or you might need to put Fiddlr's CA in the trusted root. If you're unsure what I just said means you shouldn't be fiddling with it, which is exactly why I'm not going to explain it any further.
 
 Now you should be browsing primevideo.com to your heart's content and logging every second of it (provided you remembered to re-enable capturing after enabling SSL forging). Pick any `fls-<something>.amazon.<tld>` that doesn't point to `/<digit>/aiv-web-player/<whatever>` and look in the WebForms (find it in the response area).
 
@@ -60,7 +60,7 @@ You can see the `marketplace` with the name (in my case `roe_eu`), and the `mark
 
 Congratulations! You just learnt to decrypt TLS encrypted HTTP traffic!
 
-**Note:** you can use fiddlr or similar plugins even with Kodi. Specifically if you're sniffing traffic from the addon, you should enable the option in the settings which disables SSL certificate verification.
+**Note:** you can use Fiddlr or similar plugins even with Kodi. If you're sniffing traffic from the addon, you should enable the option in the settings which disables SSL certificate verification ([check the area setting image for reference](#new-options)).
 
 **VERY IMPORTANT NOTE: do NOT send under any circumstance, no matter who requests it, the captured logs from any of the software you just learnt to use. They may contain extremely valuable information which would enable a malicious user to bypass logins and go straight to your personal information and in even worse cases to your credit cards information. Feel free to play with it, but never share the captured files unless you know how to clean them up.**
 
