@@ -12,7 +12,7 @@ After you updated Kodi's addon with my code **you MUST re-authenticate**. Since 
 
 ## New options
 
-In order to support primevideo.com, a few changes had to be made to the codebase. After selecting `Other (primevideo.com)` as a country, you will have to select the proper area, from the four available: **ROE_EU**; **ROW_EU**; **ROW_FE**; **ROW_NA**. The last two are for asian countries and north american countries (possibly south american too?). I'm not too sure of the first two though, I only know that Italy (and Spain?) are in the **ROE_EU** area, you'll have to figure yours by yourself, either by [sniffing the traffic](#how-do-i-find-out-the-correct-area) or by trial and error.
+In order to support primevideo.com, a few changes had to be made to the codebase. After selecting `Other (primevideo.com)` as a country, you will have to select the proper area, from the four available: **ROE_EU**; **ROW_EU**; **ROW_FE**; **ROW_NA**. The last two are for asian countries and north american countries (possibly south american too?). I'm not too sure of the first two though, I only know that Italy (and Spain?) are in the **ROE_EU** area, you'll have to figure yours by yourself, either by [fiddling with the browser's console](#how-do-i-find-out-the-correct-area), [sniffing the traffic](/Varstahl/xbmc/wiki/A-short-guide-to-HTTP(S)-sniffing) or by trial and error.
 
 ![newoption](https://user-images.githubusercontent.com/284077/35077646-a1e7edcc-fbfe-11e7-99c2-1fefea338229.jpg)
 
@@ -43,4 +43,4 @@ If you don't want to do it in a browser and want to know how to do it with packe
 
 ## A virus?
 
-The original addon by Sandmann has the file `plugin.video.amazon-test/tools/userinput.exe`, which contains AutoHotKey code which triggers some antivirus. Its original purpose is to switch between browser modes and to input age restriction PINs, but it's perfectly safe to remove it and never use its functionalities. It should be now obsolete anyway, with Kodi's Adaptive InputStream mode.
+The original addon by Sandmann has the file `plugin.video.amazon-test/tools/userinput.exe`, which contains AutoHotKey code which triggers some antivirus. Its original purpose is to switch between browser modes and to input age restriction PINs, but it's perfectly safe to remove it and never use its functionalities. It should be now in part obsolete anyway, with Kodi's Adaptive InputStream mode (for Kodi 18+).
