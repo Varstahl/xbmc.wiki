@@ -1,18 +1,16 @@
-This fork is a WIP of the [primevideo.com](https://www.primevideo.com/) support for [Sandmann79](https://github.com/Sandmann79)'s Kodi plugin [Amazon VOD](https://github.com/Sandmann79/xbmc/tree/master/plugin.video.amazon-test).
+This fork hosted the work aimed at building [primevideo.com](https://www.primevideo.com/) support for [Sandmann79](https://github.com/Sandmann79)'s Kodi plugin [Amazon VOD](https://github.com/Sandmann79/xbmc/tree/master/plugin.video.amazon-test). Has since then been merged in the main repository and now it's being used as a personal fork.
 
 [Original issue #22](https://github.com/Sandmann79/xbmc/issues/22).
 
 ## Installation
 
+**Note: the code has since been merged to Sandmann79's repo, you don't really need to do this unless you want to use my personal fork for some nightly build or the like.**
+
 With the original Sandmann79's **Amazon VOD** installed in Kodi ([procedure described in his README](https://github.com/Sandmann79/xbmc/blob/master/README.md)), you can copy the [new files](https://github.com/Varstahl/xbmc/tree/master/plugin.video.amazon-test) over `%AppData%\Kodi\addons\plugin.video.amazon-test` (windows) or `~/.kodi/addons/plugin.video.amazon-test` (linux).
-
-**As of today the codebase is still not ready. Only install it if you want to check the progress or help debug/development.**
-
-After you updated Kodi's addon with my code **you MUST re-authenticate**. Since the procedure is slightly different, the cookies you have in cache won't work.
 
 ## New options
 
-In order to support primevideo.com, a few changes had to be made to the codebase. After selecting `Other (primevideo.com)` as a country, you will have to select the proper area, from the four available: **ROE_EU**; **ROW_EU**; **ROW_FE**; **ROW_NA**. The last two are for asian countries and north american countries (possibly south american too?). I'm not too sure of the first two though, I only know that Italy (and Spain?) are in the **ROE_EU** area, you'll have to figure yours by yourself, either by [fiddling with the browser's console](#how-do-i-find-out-the-correct-area), [sniffing the traffic](/Varstahl/xbmc/wiki/A-short-guide-to-HTTP(S)-sniffing) or by trial and error.
+~In order to support primevideo.com, a few changes had to be made to the codebase. After selecting `Other (primevideo.com)` as a country, you will have to select the proper area, from the four available: **ROE_EU**; **ROW_EU**; **ROW_FE**; **ROW_NA**. The last two are for asian countries and north american countries (possibly south american too?). I'm not too sure of the first two though, I only know that Italy (and Spain?) are in the **ROE_EU** area, you'll have to figure yours by yourself, either by [fiddling with the browser's console](#how-do-i-find-out-the-correct-area), [sniffing the traffic](/Varstahl/xbmc/wiki/A-short-guide-to-HTTP(S)-sniffing) or by trial and error.~ Now obsolete since the introduction of the auto detection.
 
 ![newoption](https://user-images.githubusercontent.com/284077/35077646-a1e7edcc-fbfe-11e7-99c2-1fefea338229.jpg)
 
